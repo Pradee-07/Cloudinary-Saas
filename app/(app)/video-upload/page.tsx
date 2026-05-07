@@ -9,6 +9,7 @@ function VideoUpload() {
   const [description, setDescription] = useState("")
   const [isUploading, setIsUploading] = useState(false)
   const [uploadError, setUploadError] = useState<string | null>(null)
+  const [showPopup, setShowPopup] = useState(false)
 
   const router = useRouter()
   const MAX_FILE_SIZE = 70 * 1024 * 1024
@@ -108,14 +109,6 @@ function VideoUpload() {
               "Upload Video"
             )}
           </button>
-        </form>
-      </section>
-    </div>
-  )
-}
-
-export default VideoUpload
-</button>
         </form>
       </section>
 
