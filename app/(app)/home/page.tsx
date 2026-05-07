@@ -11,6 +11,7 @@ function Home() {
   const [error, setError] = useState<string | null>(null);
 
   const [videoToDelete, setVideoToDelete] = useState<string | null>(null);
+  const [showSuccessToast, setShowSuccessToast] = useState(false);
 
   const fetchVideos = useCallback(async () => {
     try {
@@ -115,6 +116,15 @@ function Home() {
           </div>
           <div className="modal-backdrop bg-slate-950/60" onClick={() => setVideoToDelete(null)}>
             <button className="cursor-default">close</button>
+          </div>
+        </div>
+      )}
+
+      {/* Success Toast */}
+      {showSuccessToast && (
+        <div className="toast toast-bottom toast-center z-50">
+          <div className="alert alert-success text-white border-none shadow-xl bg-emerald-600">
+            <span>Video deleted successfully!</span>
           </div>
         </div>
       )}

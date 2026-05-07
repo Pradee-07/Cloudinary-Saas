@@ -12,7 +12,7 @@ const poppins = Poppins({
 const clerkPublishableKey = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
 
 export const metadata: Metadata = {
-  title: "AI SaaS Dashboard",
+  title: "AI SaaS App",
   description: "AI-powered media workflow dashboard for uploads, sharing, and asset management.",
 };
 

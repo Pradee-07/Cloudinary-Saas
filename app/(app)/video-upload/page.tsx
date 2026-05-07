@@ -15,7 +15,7 @@ function VideoUpload() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!file) return
+    if (!file || isUploading) return
 
     if (file.size > MAX_FILE_SIZE) {
       setUploadError("File size too large. Please choose a file under 70 MB.")
@@ -32,7 +32,7 @@ function VideoUpload() {
 
     try {
       await axios.post("/api/video-upload", formData)
-      router.push("/home")
+      setShowPopup(true)
     } catch (error) {
       console.log(error)
       setUploadError("Upload failed. Please try again.")
@@ -96,13 +96,45 @@ function VideoUpload() {
           </div>
           <button
             type="submit"
-            className="btn btn-primary w-full sm:w-auto"
+            className="btn btn-primary w-full sm:w-auto flex items-center justify-center gap-2"
             disabled={isUploading}
           >
-            {isUploading ? "Uploading..." : "Upload Video"}
+            {isUploading ? (
+              <>
+                <span className="loading loading-spinner"></span>
+                Uploading...
+              </>
+            ) : (
+              "Upload Video"
+            )}
           </button>
         </form>
       </section>
+    </div>
+  )
+}
+
+export default VideoUpload
+</button>
+        </form>
+      </section>
+
+      {showPopup && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
+          <div className="modal-box bg-slate-900 border border-white/10 shadow-2xl">
+            <h3 className="font-bold text-2xl text-white mb-2">Upload Complete!</h3>
+            <p className="text-slate-300">Your video has been uploaded and processed successfully.</p>
+            <div className="modal-action mt-6">
+              <button 
+                className="btn btn-primary w-full" 
+                onClick={() => router.push('/home')}
+              >
+                Go to Home
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
